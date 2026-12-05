@@ -14,11 +14,12 @@ export const GAME_CONFIG = {
 
   /**
    * Nilai default aman (kosong untuk GitHub).
-   * Saat dijalankan secara lokal, `loadLocalSecrets()` akan membaca `js/config/secrets.local.js`
-   * yang diabaikan oleh `.gitignore`.
+   * - Lokal (localhost): `loadLocalSecrets()` membaca `js/config/secrets.local.js` (.gitignored).
+   * - Produksi Vercel: otomatis memanggil proxy `/api/sheets` yang memakai Vercel Env Var.
    */
   SHEETS_SPREADSHEET_URL: '',
   SHEETS_WEB_APP_URL: '',
+  VERCEL_API_URL: '/api/sheets',
 
   ABOUT_INFO: {
     gameDescription:
@@ -32,6 +33,10 @@ export const GAME_CONFIG = {
 };
 
 export async function loadLocalSecrets() {
+  const host = typeof window !== 'undefined' ? window.location.hostname : '';
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  if (!isLocalHost) return;
+
   try {
     const mod = await import('./secrets.local.js');
     if (mod && mod.LOCAL_SECRETS && typeof mod.LOCAL_SECRETS === 'object') {

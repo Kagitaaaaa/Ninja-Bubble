@@ -1,14 +1,36 @@
 /**
  * sheetsClient.js
- * Jembatan integrasi ke Google Spreadsheets (apps_script/Code.gs) + fallback offline localStorage.
- * Menggunakan Content-Type text/plain pada POST agar bebas CORS preflight di Apps Script.
+ * Jembatan integrasi ke Google Spreadsheets:
+ * - Lokal (localhost): memakai `SHEETS_WEB_APP_URL` dari `secrets.local.js` (jika ada).
+ * - Produksi Vercel: otomatis memakai Serverless Proxy `/api/sheets` (mengambil Env Var aman di server).
+ * - Offline / tanpa konfigurasi: otomatis fallback aman ke `localStorage`.
  */
 
 import { GAME_CONFIG } from '../config/gameConfig.js';
 import { sessionStore } from './sessionStore.js';
 
+function isLocalOrStaticNoApiHost() {
+  if (typeof window === 'undefined') return true;
+  const { hostname, protocol } = window.location;
+  if (protocol === 'file:') return true;
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]') {
+    return true;
+  }
+  if (hostname.endsWith('.github.io')) {
+    return true;
+  }
+  return false;
+}
+
 function getEndpoint() {
-  return (GAME_CONFIG.SHEETS_WEB_APP_URL || '').trim();
+  const directUrl = (GAME_CONFIG.SHEETS_WEB_APP_URL || '').trim();
+  if (directUrl) return directUrl;
+
+  const vercelApiUrl = (GAME_CONFIG.VERCEL_API_URL || '').trim();
+  if (vercelApiUrl && !isLocalOrStaticNoApiHost()) {
+    return vercelApiUrl;
+  }
+  return '';
 }
 
 async function postToSheets(payload) {
@@ -23,9 +45,12 @@ async function postToSheets(payload) {
       body: JSON.stringify(payload),
     });
     if (!res.ok) {
-      return { ok: false, status: res.status };
+      return { ok: false, offline: true, status: res.status };
     }
     const data = await res.json().catch(() => ({ ok: true }));
+    if (data && data.unconfigured) {
+      return { ok: false, offline: true, unconfigured: true, error: data.error };
+    }
     return { ok: true, ...data };
   } catch (err) {
     return { ok: false, offline: true, error: err?.message || 'Network error' };
@@ -89,6 +114,16 @@ export const sheetsClient = {
         throw new Error(`HTTP ${res.status}`);
       }
       const data = await res.json();
+      if (data && data.unconfigured) {
+        return {
+          ok: true,
+          source: 'local',
+          rows: localRows,
+        };
+      }
+      if (data && data.ok === false) {
+        throw new Error(data.error || 'Gagal memuat Google Spreadsheets');
+      }
       const rawRows = Array.isArray(data?.rows) ? data.rows : [];
       const rows = rawRows.map((r) => {
         const sec = Math.max(0, Math.floor(Number(r?.completionTimeSec) || 0));

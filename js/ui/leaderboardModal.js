@@ -73,7 +73,7 @@ export class LeaderboardModal {
       result.source === 'remote'
         ? 'Online: Terhubung langsung ke Google Spreadsheets.'
         : result.source === 'local'
-        ? 'Google Spreadsheets Web App URL belum diisi di js/config/secrets.local.js (saat ini menampilkan cache lokal).'
+        ? 'Mode lokal aktif (Google Spreadsheets belum dihubungkan).'
         : `Koneksi Google Spreadsheets terganggu (${result.error || 'offline'}). Menampilkan cache lokal.`;
 
     let bodyHtml = '';

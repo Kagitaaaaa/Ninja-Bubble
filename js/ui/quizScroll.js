@@ -263,7 +263,7 @@ export class QuizScroll {
         <p class="modal-sub-text">
           ${
             syncRes.offline
-              ? 'Data tersimpan lokal. Pasang URL Web App Google Spreadsheets di js/config/secrets.local.js agar sinkron online.'
+              ? 'Skor tersimpan lokal di perangkat ini.'
               : 'Data berhasil masuk ke Google Spreadsheets online!'
           }
         </p>
