@@ -10,6 +10,20 @@ import { sessionStore, createSessionId } from '../data/sessionStore.js';
 import { sheetsClient } from '../data/sheetsClient.js';
 import { audioManager } from '../engine/audioManager.js';
 
+export function isPcDesktopBrowser() {
+  const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  const uaMobile =
+    Boolean(navigator.userAgentData?.mobile) ||
+    /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+  const canFullscreen = Boolean(
+    document.fullscreenEnabled ||
+      document.webkitFullscreenEnabled ||
+      document.documentElement.requestFullscreen ||
+      document.documentElement.webkitRequestFullscreen
+  );
+  return !isCoarse && !uaMobile && canFullscreen;
+}
+
 export function tryMobileAutoLandscape() {
   const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   if (!isCoarse) return;
@@ -32,7 +46,93 @@ export class HomeMenu {
     this.scrollModals = scrollModals;
     this.leaderboardModal = leaderboardModal;
     this.handlers = handlers;
+    this._setupFullscreenBtn();
     this._bindEvents();
+  }
+
+  _setupFullscreenBtn() {
+    const btn = this.els.btnFullscreen;
+    if (!btn) return;
+    if (!isPcDesktopBrowser()) {
+      btn.classList.add('is-hidden');
+      return;
+    }
+    btn.classList.remove('is-hidden');
+
+    const syncIcon = () => {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      const img = btn.querySelector('img');
+      if (img) {
+        img.src = isFs
+          ? './assets/ui/btn_menu_fullscreen_exit.png'
+          : './assets/ui/btn_menu_fullscreen.png';
+        img.alt = isFs ? 'Keluar Fullscreen' : 'Fullscreen';
+      }
+      const label = isFs ? 'Keluar Layar Penuh' : 'Layar Penuh (Fullscreen)';
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+    };
+
+    syncIcon();
+    document.addEventListener('fullscreenchange', syncIcon);
+    document.addEventListener('webkitfullscreenchange', syncIcon);
+
+    btn.addEventListener('click', () => {
+      const activeFs =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement;
+
+      // WAJIB dipanggil sinkron langsung di dalam event click (sebelum await apapun)
+      // agar browser tidak menolak permintaan Fullscreen karena user-gesture kedaluwarsa.
+      if (!activeFs) {
+        const root = document.documentElement;
+        const req =
+          root.requestFullscreen ||
+          root.webkitRequestFullscreen ||
+          root.mozRequestFullScreen ||
+          root.msRequestFullscreen;
+        if (req) {
+          try {
+            const p = req.call(root, { navigationUI: 'hide' });
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                try {
+                  const p2 = req.call(root);
+                  if (p2 && typeof p2.catch === 'function') p2.catch(() => {});
+                } catch {
+                  // Abaikan
+                }
+              });
+            }
+          } catch {
+            try {
+              req.call(root);
+            } catch {
+              // Abaikan
+            }
+          }
+        }
+      } else {
+        const exit =
+          document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.mozCancelFullScreen ||
+          document.msExitFullscreen;
+        if (exit) {
+          try {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch {
+            // Abaikan
+          }
+        }
+      }
+
+      audioManager.unlock();
+      audioManager.playSfx('click');
+    });
   }
 
   _bindEvents() {
@@ -57,8 +157,8 @@ export class HomeMenu {
     });
 
     this.els.btnStart.addEventListener('click', async () => {
-      await audioManager.unlock();
       tryMobileAutoLandscape();
+      await audioManager.unlock();
       audioManager.playSfx('click');
 
       const saved = sessionStore.getSession();

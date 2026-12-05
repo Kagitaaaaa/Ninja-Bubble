@@ -22,6 +22,22 @@ body {
   user-select: none;
 }
 
+html:fullscreen,
+html:-webkit-full-screen,
+body:fullscreen,
+body:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #090C18;
+}
+
+:fullscreen::backdrop,
+:-webkit-full-screen::backdrop {
+  background-color: #090C18;
+}
+
 canvas,
 .pixel-img {
   image-rendering: pixelated;
@@ -31,8 +47,8 @@ canvas,
 .viewport-shell {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100dvh;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;

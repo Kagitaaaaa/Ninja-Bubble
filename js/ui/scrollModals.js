@@ -260,6 +260,7 @@ export class ScrollModals {
 
       const renderSlide = () => {
         this._stopVisualLoops();
+        this.els.scrollModal.scrollTop = 0;
         const slide = MATERI_SLIDES[slideIdx];
         let contentHtml = '';
 

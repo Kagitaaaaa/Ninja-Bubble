@@ -21,12 +21,199 @@
   width: min(620px, 94%);
   max-height: 88%;
   overflow-y: auto;
-  padding: clamp(6px, 1.2vw, 14px);
+  padding: clamp(6px, 1vw, 12px) clamp(10px, 1.4vw, 16px) clamp(6px, 1vw, 12px) clamp(6px, 1vw, 12px);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   cursor: default;
   transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* ==========================================================================
+   Custom 64-bit Golden Pixel Shuriken Scrollbar (Modals, Code Box, Table, Textarea)
+   ========================================================================== */
+/* Only apply standard scrollbar-color in Firefox so Chrome 121+ keeps ::-webkit-scrollbar */
+@supports (-moz-appearance: none) {
+  .rpg-modal,
+  .leaderboard-table-wrap,
+  .modal-code-box,
+  .pixel-textarea {
+    scrollbar-width: auto;
+    scrollbar-color: #FFD43B #10152F;
+  }
+}
+
+.rpg-modal::-webkit-scrollbar,
+.leaderboard-table-wrap::-webkit-scrollbar,
+.modal-code-box::-webkit-scrollbar,
+.pixel-textarea::-webkit-scrollbar {
+  width: 28px;
+  height: 28px;
+}
+
+.rpg-modal::-webkit-scrollbar-track,
+.leaderboard-table-wrap::-webkit-scrollbar-track,
+.modal-code-box::-webkit-scrollbar-track,
+.pixel-textarea::-webkit-scrollbar-track {
+  background-color: #10152F;
+  background-image: linear-gradient(
+    90deg,
+    #10152F 0%,
+    #10152F 39%,
+    #4D3822 39%,
+    #A36F2A 46%,
+    #FFD43B 50%,
+    #A36F2A 54%,
+    #4D3822 61%,
+    #10152F 61%,
+    #10152F 100%
+  );
+  border: 2px solid #7A4E1D;
+  box-shadow: inset 0 0 0 2px #120E1E;
+}
+
+.leaderboard-table-wrap::-webkit-scrollbar-track:horizontal {
+  background-image: linear-gradient(
+    180deg,
+    #10152F 0%,
+    #10152F 39%,
+    #4D3822 39%,
+    #A36F2A 46%,
+    #FFD43B 50%,
+    #A36F2A 54%,
+    #4D3822 61%,
+    #10152F 61%,
+    #10152F 100%
+  );
+}
+
+.rpg-modal::-webkit-scrollbar-thumb,
+.leaderboard-table-wrap::-webkit-scrollbar-thumb,
+.modal-code-box::-webkit-scrollbar-thumb,
+.pixel-textarea::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  background-image:
+    url('../assets/ui/shuriken_gold_scroll.png'),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 34%,
+      #120E1E 34%,
+      #7A4E1D 41%,
+      #FFD43B 50%,
+      #7A4E1D 59%,
+      #120E1E 66%,
+      transparent 66%,
+      transparent 100%
+    );
+  background-repeat: no-repeat, repeat-y;
+  background-position: center center, center center;
+  background-size: 28px 28px, 100% 100%;
+  min-height: 40px;
+  border: none;
+  cursor: grab;
+}
+
+.leaderboard-table-wrap::-webkit-scrollbar-thumb:horizontal {
+  background-image:
+    url('../assets/ui/shuriken_gold_scroll.png'),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 34%,
+      #120E1E 34%,
+      #7A4E1D 41%,
+      #FFD43B 50%,
+      #7A4E1D 59%,
+      #120E1E 66%,
+      transparent 66%,
+      transparent 100%
+    );
+  background-repeat: no-repeat, repeat-x;
+  background-size: 28px 28px, 100% 100%;
+  min-width: 40px;
+}
+
+.rpg-modal::-webkit-scrollbar-thumb:hover,
+.leaderboard-table-wrap::-webkit-scrollbar-thumb:hover,
+.modal-code-box::-webkit-scrollbar-thumb:hover,
+.pixel-textarea::-webkit-scrollbar-thumb:hover {
+  background-image:
+    url('../assets/ui/shuriken_gold_scroll_hover.png'),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 32%,
+      #120E1E 32%,
+      #D8A444 40%,
+      #FFF099 50%,
+      #D8A444 60%,
+      #120E1E 68%,
+      transparent 68%,
+      transparent 100%
+    );
+}
+
+.rpg-modal::-webkit-scrollbar-thumb:active,
+.leaderboard-table-wrap::-webkit-scrollbar-thumb:active,
+.modal-code-box::-webkit-scrollbar-thumb:active,
+.pixel-textarea::-webkit-scrollbar-thumb:active {
+  background-image:
+    url('../assets/ui/shuriken_gold_scroll_hover.png'),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 32%,
+      #120E1E 32%,
+      #FFD43B 40%,
+      #FFFAD2 50%,
+      #FFD43B 60%,
+      #120E1E 68%,
+      transparent 68%,
+      transparent 100%
+    );
+  cursor: grabbing;
+}
+
+.rpg-modal::-webkit-scrollbar-button:single-button,
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button {
+  display: block;
+  width: 28px;
+  height: 22px;
+  background-color: #151A36;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 28px 22px;
+}
+
+.rpg-modal::-webkit-scrollbar-button:single-button:vertical:decrement,
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url('../assets/ui/scroll_btn_up.png');
+}
+
+.rpg-modal::-webkit-scrollbar-button:single-button:vertical:increment,
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url('../assets/ui/scroll_btn_down.png');
+}
+
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button:horizontal {
+  width: 22px;
+  height: 28px;
+  background-size: 22px 28px;
+}
+
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url('../assets/ui/scroll_btn_left.png');
+}
+
+.leaderboard-table-wrap::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url('../assets/ui/scroll_btn_right.png');
+}
+
+.rpg-modal::-webkit-scrollbar-corner,
+.leaderboard-table-wrap::-webkit-scrollbar-corner {
+  background: #10152F;
+  border: 2px solid #7A4E1D;
 }
 
 .rpg-modal--wide {

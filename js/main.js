@@ -32,6 +32,7 @@ function getDomRefs() {
     toast: document.getElementById('game-toast'),
 
     // Home Menu Controls
+    btnFullscreen: document.getElementById('home-btn-fullscreen'),
     btnMateri: document.getElementById('home-btn-materi'),
     btnAbout: document.getElementById('home-btn-about'),
     btnLeaderboard: document.getElementById('home-btn-leaderboard'),
@@ -325,6 +326,38 @@ async function bootstrap() {
   els.camPanLeft.addEventListener('click', () => scene.panLeft());
   els.camPanRight.addEventListener('click', () => scene.panRight());
 
+  // Interactive Golden Shuriken Minimap Scrollbar Drag/Click (Stage 2 & 3)
+  let minimapDragging = false;
+  const scrubMinimapFromClient = (clientX, clientY) => {
+    if (scene.mode !== 'playing') return;
+    const maxCamX = scene.camera.getMaxCameraX();
+    if (maxCamX <= 0) return;
+    const rect = els.minimapTrack.getBoundingClientRect();
+    const isRot = els.stage.classList.contains('stage-rotated');
+    const ratio = isRot
+      ? (clientY - rect.top) / Math.max(1, rect.height)
+      : (clientX - rect.left) / Math.max(1, rect.width);
+    const clamped = Math.max(0, Math.min(1, ratio));
+    scene.camera.targetCameraX = clamped * maxCamX;
+    scene.camera.cameraX = scene.camera.targetCameraX;
+  };
+  els.minimapTrack.addEventListener('pointerdown', (e) => {
+    minimapDragging = true;
+    els.minimapTrack.classList.add('is-dragging');
+    els.minimapTrack.setPointerCapture(e.pointerId);
+    scrubMinimapFromClient(e.clientX, e.clientY);
+  });
+  els.minimapTrack.addEventListener('pointermove', (e) => {
+    if (!minimapDragging) return;
+    scrubMinimapFromClient(e.clientX, e.clientY);
+  });
+  const endMinimapDrag = () => {
+    minimapDragging = false;
+    els.minimapTrack.classList.remove('is-dragging');
+  };
+  els.minimapTrack.addEventListener('pointerup', endMinimapDrag);
+  els.minimapTrack.addEventListener('pointercancel', endMinimapDrag);
+
   // Exact 3 Top-Right In-Game Buttons: Materi, Pause, Setting
   els.hudBtnMateri.addEventListener('click', async () => {
     if (scene.mode !== 'playing') return;
@@ -431,9 +464,10 @@ async function bootstrap() {
   // Strict Viewport Fit (guarantees 16:9 stage NEVER clips top/bottom/sides on any screen!)
   let forceRotateMode = false;
   const fitStageToViewport = () => {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     const vv = window.visualViewport;
-    const vw = Math.floor(vv ? vv.width : window.innerWidth);
-    const vh = Math.floor(vv ? vv.height : window.innerHeight);
+    const vw = Math.floor(isFs ? window.innerWidth : (vv ? vv.width : window.innerWidth));
+    const vh = Math.floor(isFs ? window.innerHeight : (vv ? vv.height : window.innerHeight));
     const ratio = 16 / 9;
 
     if (forceRotateMode && vh > vw) {
@@ -474,6 +508,12 @@ async function bootstrap() {
   };
   window.addEventListener('resize', checkMobileOrientation);
   window.addEventListener('orientationchange', checkMobileOrientation);
+  const onFullscreenResize = () => {
+    requestAnimationFrame(() => checkMobileOrientation());
+    setTimeout(checkMobileOrientation, 120);
+  };
+  document.addEventListener('fullscreenchange', onFullscreenResize);
+  document.addEventListener('webkitfullscreenchange', onFullscreenResize);
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', fitStageToViewport);
   }

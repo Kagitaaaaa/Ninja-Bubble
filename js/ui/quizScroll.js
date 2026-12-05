@@ -127,6 +127,7 @@ export class QuizScroll {
     };
 
     const renderQuestion = () => {
+      this.modalEl.scrollTop = 0;
       const q = QUIZ_QUESTIONS[qIdx];
       const isFirst = qIdx === 0;
       const isLast = qIdx === QUIZ_QUESTIONS.length - 1;

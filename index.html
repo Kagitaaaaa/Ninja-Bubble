@@ -34,7 +34,17 @@
            ================================================================ -->
       <section id="screen-home" class="screen-layer home-screen is-hidden" aria-label="Menu Utama">
         <div class="home-top-bar">
-          <div></div>
+          <div class="home-left-icons">
+            <button
+              id="home-btn-fullscreen"
+              type="button"
+              class="img-icon-btn pc-only-btn"
+              title="Layar Penuh (Fullscreen)"
+              aria-label="Layar Penuh"
+            >
+              <img class="pixel-img" src="./assets/ui/btn_menu_fullscreen.png" alt="Fullscreen" />
+            </button>
+          </div>
           <nav class="home-corner-icons" aria-label="Menu Pojok Kanan Atas">
             <button id="home-btn-materi" type="button" class="img-icon-btn" title="Materi Bubble Sort" aria-label="Materi">
               <img class="pixel-img" src="./assets/ui/btn_menu_book.png" alt="Materi" />
@@ -115,7 +125,9 @@
 
         <div class="hud-bottom-bar">
           <div id="camera-minimap-track" class="camera-minimap-track is-hidden" aria-hidden="true">
-            <div id="camera-minimap-thumb" class="camera-minimap-thumb"></div>
+            <div id="camera-minimap-thumb" class="camera-minimap-thumb">
+              <img class="pixel-img minimap-shuriken-icon" src="./assets/ui/shuriken_gold_minimap.png" alt="" />
+            </div>
           </div>
           <div class="hud-action-buttons">
             <button id="btn-action-swap" type="button" class="img-action-btn" title="SWAP (Tukar jika kiri > kanan)" aria-label="SWAP">
