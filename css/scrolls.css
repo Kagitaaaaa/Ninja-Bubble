@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Unified Gold-Riveted Dark-Navy RPG Modals (Materi, Quiz, Name, Pause, About, Setting, Leaderboard)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2%, 20px);
+  background: rgba(6, 9, 20, 0.72);
+  cursor: pointer;
+}
+
+/* Every modal card stops backdrop click propagation and scrolls cleanly on small screens */
+.rpg-modal {
+  position: relative;
+  z-index: var(--z-modal);
+  width: min(620px, 94%);
+  max-height: 88%;
+  overflow-y: auto;
+  padding: clamp(6px, 1.2vw, 14px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.rpg-modal--wide {
+  width: min(780px, 95%);
+}
+
+.rpg-modal--compact {
+  width: min(520px, 92%);
+}
+
+/* Smooth panel switch animation when advancing Materi slides or Quiz questions */
+.rpg-modal.is-swapping {
+  opacity: 0.15;
+  transform: scale(0.96);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--ui-gold-dark);
+}
+
+.modal-title {
+  font-size: clamp(23px, 2.8vw, 34px);
+  line-height: 1.1;
+  color: var(--ui-gold);
+  letter-spacing: 1px;
+}
+
+.modal-close-hint {
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: var(--ui-text-muted);
+  text-align: center;
+  opacity: 0.85;
+}
+
+.modal-body-text {
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.24;
+  color: var(--ui-text-cream);
+}
+
+.modal-sub-text {
+  font-size: clamp(17px, 1.9vw, 23px);
+  line-height: 1.24;
+  color: var(--ui-text-muted);
+}
+
+.modal-bullet-list {
+  margin: 4px 0 8px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.22;
+  color: var(--ui-text);
+}
+
+.modal-code-box {
+  background: var(--ui-navy-deep);
+  color: #8CF5FF;
+  border: 3px solid var(--ui-gold-dark);
+  padding: 8px 12px;
+  font-family: var(--font-code);
+  font-size: clamp(11px, 1.05vw, 13px);
+  line-height: 1.44;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+  text-shadow: none;
+}
+
+.modal-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 3px solid var(--ui-gold-dark);
+}
+
+.modal-step-indicator {
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--ui-gold);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Setting Audio Toggles */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--ui-navy-deep);
+  border: 3px solid var(--ui-gold-dark);
+}
+
+.setting-label {
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: var(--ui-text);
+}
+
+/* About Attribution Grid */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-item {
+  padding: 8px 12px;
+  background: var(--ui-navy-deep);
+  border: 2px solid var(--ui-gold-dark);
+  font-size: clamp(17px, 1.9vw, 22px);
+  line-height: 1.22;
+}
+
+.about-item strong {
+  color: var(--ui-gold);
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Leaderboard Table */
+.leaderboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 3px solid var(--ui-gold-dark);
+  background: var(--ui-navy-deep);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(17px, 1.9vw, 22px);
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 2px solid #1E254D;
+}
+
+.leaderboard-table th {
+  background: #10142D;
+  color: var(--ui-gold);
+}
+
+.leaderboard-table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.state-banner {
+  padding: 14px;
+  text-align: center;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.25;
+  background: var(--ui-navy-deep);
+  border: 2px solid var(--ui-gold-dark);
+  color: var(--ui-text-cream);
+}
+
+/* Slide 3 Auto-Animated Pillar Demo Canvas inside Materi */
+.materi-demo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #10183A;
+  border: 3px solid var(--ui-gold-dark);
+}
+
+#materi-demo-canvas,
+#materi-visual-canvas,
+#quiz-visual-canvas {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  display: block;
+}
+
+.materi-split-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.code-line-row {
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.code-line-row.is-active-line {
+  background: rgba(255, 212, 59, 0.22);
+  color: #FFF099;
+  font-weight: 700;
+}
+
+.materi-demo-caption {
+  font-size: clamp(18px, 2vw, 24px);
+  color: var(--ui-gold);
+  text-align: center;
+}
+
+/* Form Inputs (Name Input & 2-Isian Quiz Reflection) */
+.rpg-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rpg-input-label {
+  font-size: clamp(19px, 2.1vw, 25px);
+  color: var(--ui-gold);
+}
+
+.pixel-input,
+.pixel-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-pixel);
+  font-size: clamp(20px, 2.2vw, 26px);
+  color: var(--ui-text);
+  background: var(--ui-navy-deep);
+  border: 3px solid var(--ui-gold-mid);
+}
+
+.pixel-textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.25;
+}
+
+/* Quiz Options */
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 8px 14px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.quiz-option-btn.is-selected {
+  background: linear-gradient(180deg, #D99B26 0%, #9E6312 100%);
+  box-shadow:
+    inset 0 3px 0 #FFF099,
+    inset 0 -3px 0 #5E3608,
+    0 4px 0 var(--ui-border);
+}
+
+.quiz-error-msg {
+  font-size: clamp(17px, 1.9vw, 22px);
+  color: #FF8C9B;
+}
+
+.result-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.result-stat-box {
+  padding: 8px;
+  background: var(--ui-navy-deep);
+  border: 3px solid var(--ui-gold-dark);
+  text-align: center;
+}
+
+.result-stat-box span {
+  display: block;
+  font-size: clamp(16px, 1.7vw, 20px);
+  color: var(--ui-text-muted);
+}
+
+.result-stat-box strong {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  color: var(--ui-gold);
+}

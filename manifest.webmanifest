@@ -1,0 +1,20 @@
+{
+  "name": "Ninja Bubble: Tangga Gelembung",
+  "short_name": "Ninja Bubble",
+  "description": "Game edukasi Bubble Sort 64-bit pixel art untuk siswa SMK Kelas X.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#11141A",
+  "theme_color": "#1B223C",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "./assets/ui/hud_portrait_ninja.png",
+      "sizes": "246x219",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

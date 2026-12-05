@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Design Tokens — Pixeltype Font & Unified Dark-Navy Gold-Rivet RPG Theme
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Pixeltype';
+  src: url('../assets/fonts/Pixeltype.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Dark-Navy & Gold Bevel Pixel RPG Theme */
+  --ui-border: #120E1E;
+  --ui-navy-deep: #151A36;
+  --ui-navy-panel: #212854;
+  --ui-navy-card: #1A2044;
+  --ui-btn-top: #38467A;
+  --ui-btn-bot: #242E57;
+  --ui-btn-hover: #485A99;
+  --ui-btn-press: #192142;
+
+  --ui-gold-hi: #FFF099;
+  --ui-gold: #FFD43B;
+  --ui-gold-mid: #D8A444;
+  --ui-gold-dark: #7A4E1D;
+
+  /* High-Contrast Crisp Text */
+  --ui-text: #FFFFFF;
+  --ui-text-cream: #FFF4CC;
+  --ui-text-muted: #CBD4F2;
+  --ui-text-shadow: 2px 2px 0 #0D1024;
+
+  /* Semantic Cues */
+  --ui-heart: #E04F5F;
+  --ui-cyan: #6CE5FF;
+  --ui-danger: #E04F5F;
+  --ui-success: #5EE39E;
+
+  /* Typography — User's Pixeltype font (offline bundled) */
+  --font-pixel: 'Pixeltype', 'Courier New', monospace;
+  --font-body: 'Pixeltype', 'Trebuchet MS', sans-serif;
+  --font-code: 'Courier New', monospace;
+
+  /* Layer Z-Index Scale */
+  --z-canvas: 1;
+  --z-hud: 10;
+  --z-dialog: 20;
+  --z-toast: 25;
+  --z-backdrop: 30;
+  --z-modal: 40;
+  --z-fade: 60;
+  --z-portrait: 70;
+}

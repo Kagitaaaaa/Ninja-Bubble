@@ -1,0 +1,62 @@
+# =====================================================================
+# .gitignore - Ninja Bubble : Tangga Gelembung
+# Mencegah upload file sensitif, agent/AI assistant, dan prompt ke GitHub.
+# =====================================================================
+
+# 1. File Sensitif, Kredensial & Konfigurasi Lokal
+.env
+.env.*
+!.env.example
+*.local
+*.local.js
+*.local.json
+js/config/secrets.local.js
+!js/config/secrets.example.js
+client_secret*.json
+service-account*.json
+credentials*.json
+token.json
+*.token
+*.pem
+*.key
+*.p12
+apps_script/*.local.gs
+
+# 2. Agent, Skills & Konfigurasi AI Assistant
+.agent/
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+.windsurf/
+.antigravity/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# 3. Dokumen Prompt & Desain Prompt
+desain/
+prompts/
+.prompts/
+*PROMPT*
+*prompt*
+docs/ASSET_PROMPTS_AUDIO_SKILL.md
+
+# 4. Build, Cache, Log & File Sementara OS/Editor
+node_modules/
+.vercel/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+tmp/
+temp/
+.tmp/
+scratch/

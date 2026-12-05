@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Layout — Strict Viewport-Fit 16:9 Stage (Zero Cutoff on Any Screen!)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #090C18;
+  color: var(--ui-text);
+  font-family: var(--font-pixel);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+canvas,
+.pixel-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.viewport-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    env(safe-area-inset-top, 0px)
+    env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  background: #090C18;
+  overflow: hidden;
+}
+
+/* Exact 16:9 stage sized by JS fitStageToViewport() + CSS fallback so NOTHING clips vertically! */
+.game-stage {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+  max-width: 100%;
+  max-height: 100%;
+  background: #0D1430;
+  box-shadow: 0 0 0 2px #120E1E, 0 12px 42px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.game-stage.stage-rotated {
+  transform: rotate(90deg);
+  transform-origin: center center;
+}
+
+#game-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: var(--z-canvas);
+  touch-action: none;
+}
+
+.screen-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+.screen-layer.is-hidden,
+.is-hidden {
+  display: none !important;
+}
+
+.screen-layer button,
+.screen-layer input,
+.screen-layer textarea,
+.screen-layer a,
+.interactive {
+  pointer-events: auto;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--ui-gold);
+  outline-offset: 2px;
+}
+
+.boot-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #0D1430;
+}
+
+.boot-bar-track {
+  width: min(380px, 75%);
+  height: 24px;
+  padding: 3px;
+  background: var(--ui-navy-deep);
+  border: 3px solid var(--ui-gold-mid);
+}
+
+.boot-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--ui-gold);
+  transition: width 120ms linear;
+}
+
+/* Mobile Portrait Overlay */
+.portrait-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-portrait);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 12, 24, 0.94);
+}
+
+.portrait-overlay.is-active {
+  display: flex;
+}
+
+.portrait-card {
+  width: min(380px, 92vw);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.portrait-card p {
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ui-text-muted);
+}
+
+.portrait-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.fade-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-fade);
+  background: #080B18;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-in-out;
+}
+
+.fade-curtain.is-black {
+  opacity: 1;
+  pointer-events: auto;
+}

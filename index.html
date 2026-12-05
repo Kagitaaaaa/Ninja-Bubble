@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B223C" />
+  <title>Ninja Bubble : Tangga Gelembung</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/ui/hud_portrait_ninja.png" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/hud.css" />
+  <link rel="stylesheet" href="./css/scrolls.css" />
+</head>
+<body>
+  <main class="viewport-shell">
+    <div id="game-stage" class="game-stage">
+      <!-- HTML5 Canvas (Clean 64-bit Morning Menu, Moonlit Night Stages, Drifting Clouds, Modular Pillars & Ninja) -->
+      <canvas id="game-canvas" width="1376" height="768" aria-label="Kanvas Permainan Ninja Bubble"></canvas>
+
+      <!-- Boot Preloader -->
+      <div id="boot-loader" class="boot-loader">
+        <div class="rpg-panel" style="padding:10px 22px; text-align:center;">
+          <div style="font-size:32px; color:#FFD43B;">NINJA BUBBLE</div>
+          <div id="boot-status" style="font-size:20px; margin-top:4px;">Memuat aset 64-bit pixel...</div>
+        </div>
+        <div class="boot-bar-track">
+          <div id="boot-bar-fill" class="boot-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           SCREEN 1: MAIN MENU (Latar Pagi + Logo Shuriken + 4 Tombol Pojok Kanan Atas + "- TEKAN UNTUK MASUK -")
+           ================================================================ -->
+      <section id="screen-home" class="screen-layer home-screen is-hidden" aria-label="Menu Utama">
+        <div class="home-top-bar">
+          <div></div>
+          <nav class="home-corner-icons" aria-label="Menu Pojok Kanan Atas">
+            <button id="home-btn-materi" type="button" class="img-icon-btn" title="Materi Bubble Sort" aria-label="Materi">
+              <img class="pixel-img" src="./assets/ui/btn_menu_book.png" alt="Materi" />
+            </button>
+            <button id="home-btn-about" type="button" class="img-icon-btn" title="About This Game" aria-label="About This Game">
+              <img class="pixel-img" src="./assets/ui/btn_menu_info.png" alt="About" />
+            </button>
+            <button id="home-btn-leaderboard" type="button" class="img-icon-btn" title="Papan Peringkat" aria-label="Peringkat">
+              <img class="pixel-img" src="./assets/ui/btn_menu_trophy.png" alt="Peringkat" />
+            </button>
+            <button id="home-btn-settings" type="button" class="img-icon-btn" title="Setting Audio" aria-label="Setting">
+              <img class="pixel-img" src="./assets/ui/btn_menu_settings.png" alt="Setting" />
+            </button>
+          </nav>
+        </div>
+
+        <div class="home-logo-zone">
+          <img
+            class="pixel-img home-logo-img"
+            src="./assets/ui/title_ninja_bubble.png"
+            alt="NINJA BUBBLE"
+          />
+        </div>
+
+        <div class="home-enter-zone">
+          <button id="home-btn-start" type="button" class="home-enter-text-btn">
+            - TEKAN UNTUK MASUK -
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 2: IN-GAME HUD (Portrait Berlian + 5 Hati + Ribbon Stage + Timer, 3 Tombol Kanan Atas, Sticky SWAP / NEXT / ULANG)
+           ================================================================ -->
+      <section id="screen-hud" class="screen-layer game-hud is-hidden" aria-label="HUD Permainan">
+        <div class="hud-top-row">
+          <div class="hud-left-cluster">
+            <div class="hud-portrait-diamond">
+              <img class="pixel-img" src="./assets/ui/hud_portrait_ninja.png" alt="Potret Chibi Ninja" />
+            </div>
+            <div class="hud-status-stack">
+              <div id="hud-hearts-row" class="hud-hearts-row" aria-label="Nyawa 5 Hati"></div>
+              <div class="hud-ribbon-timer-row">
+                <div class="hud-stage-ribbon-wrap">
+                  <img class="pixel-img hud-ribbon-bg" src="./assets/ui/hud_stage_ribbon_blank.png" alt="" aria-hidden="true" />
+                  <span id="hud-stage-badge" class="hud-stage-ribbon-text">STAGE 1</span>
+                </div>
+                <div class="hud-timer-pill-wrap">
+                  <img class="pixel-img hud-timer-bg" src="./assets/ui/hud_timer_badge_blank.png" alt="" aria-hidden="true" />
+                  <span id="hud-timer-badge" class="hud-timer-pill-text">00:00</span>
+                </div>
+              </div>
+              <span id="hud-counter-badge" class="is-hidden">PASS 1 | SWAP 0</span>
+            </div>
+          </div>
+
+          <div class="hud-right-cluster">
+            <button id="hud-btn-materi" type="button" class="img-icon-btn" title="Materi Bubble Sort" aria-label="Materi">
+              <img class="pixel-img" src="./assets/ui/btn_menu_book.png" alt="Materi" />
+            </button>
+            <button id="hud-btn-pause" type="button" class="img-icon-btn" title="Jeda Game" aria-label="Pause">
+              <img class="pixel-img" src="./assets/ui/btn_menu_pause.png" alt="Pause" />
+            </button>
+            <button id="hud-btn-settings" type="button" class="img-icon-btn" title="Setting Audio" aria-label="Setting">
+              <img class="pixel-img" src="./assets/ui/btn_menu_settings.png" alt="Setting" />
+            </button>
+          </div>
+        </div>
+
+        <div id="camera-pan-bar" class="camera-pan-bar is-hidden">
+          <button id="cam-pan-left" type="button" class="pixel-icon-btn camera-pan-btn" aria-label="Geser Kamera Kiri">
+            <img class="pixel-img" src="./assets/ui/icon_arrow_left.png" alt="Kiri" />
+          </button>
+          <button id="cam-pan-right" type="button" class="pixel-icon-btn camera-pan-btn" aria-label="Geser Kamera Kanan">
+            <img class="pixel-img" src="./assets/ui/icon_arrow_right.png" alt="Kanan" />
+          </button>
+        </div>
+
+        <div class="hud-bottom-bar">
+          <div id="camera-minimap-track" class="camera-minimap-track is-hidden" aria-hidden="true">
+            <div id="camera-minimap-thumb" class="camera-minimap-thumb"></div>
+          </div>
+          <div class="hud-action-buttons">
+            <button id="btn-action-swap" type="button" class="img-action-btn" title="SWAP (Tukar jika kiri > kanan)" aria-label="SWAP">
+              <img class="pixel-img" src="./assets/ui/btn_swap.png" alt="SWAP" />
+            </button>
+            <button id="btn-action-skip" type="button" class="img-action-btn" title="NEXT / SKIP (Lanjut jika kiri <= kanan)" aria-label="NEXT">
+              <img class="pixel-img" src="./assets/ui/btn_next.png" alt="NEXT" />
+            </button>
+            <button id="btn-action-ulang" type="button" class="img-reset-btn" title="ULANG Stage Ini" aria-label="ULANG">
+              <img class="pixel-img" src="./assets/tiles/icon_swap_arrows.png" alt="ULANG" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Toast -->
+      <div id="game-toast" class="game-toast is-hidden" role="status" aria-live="polite"></div>
+
+      <!-- Dialog Kedatangan Chibi Ninja -->
+      <div id="dialog-layer" class="dialog-layer is-hidden" role="dialog" aria-modal="true" aria-label="Dialog Chibi Ninja">
+        <div class="rpg-panel dialog-box">
+          <div class="dialog-portrait">
+            <img class="pixel-img" src="./assets/ui/hud_portrait_ninja.png" alt="Chibi Ninja" />
+          </div>
+          <div class="dialog-body">
+            <div id="dialog-speaker" class="dialog-speaker">Chibi Ninja</div>
+            <p id="dialog-text" class="dialog-text"></p>
+            <div class="dialog-actions">
+              <button id="dialog-next-btn" type="button" class="pixel-btn pixel-btn--gold-edge">Lanjut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tutorial Spotlight Overlay In-Game -->
+      <div id="tutorial-layer" class="tutorial-layer is-hidden" role="dialog" aria-modal="true" aria-label="Tutorial Kontrol">
+        <div class="rpg-panel tutorial-card">
+          <h3 id="tutorial-title">TUTORIAL SINGKAT</h3>
+          <p id="tutorial-text"></p>
+          <div class="tutorial-actions">
+            <button id="tutorial-next-btn" type="button" class="pixel-btn pixel-btn--gold-edge">Lanjut</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Gold-Riveted Dark-Navy RPG Modals (Click outside backdrop to close!) -->
+      <div id="modal-backdrop" class="modal-backdrop is-hidden">
+        <div id="scroll-modal" class="rpg-panel rpg-modal rpg-modal--wide is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="quiz-modal" class="rpg-panel rpg-modal rpg-modal--wide is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="pause-modal" class="rpg-panel rpg-modal rpg-modal--compact is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="settings-modal" class="rpg-panel rpg-modal rpg-modal--compact is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="about-modal" class="rpg-panel rpg-modal is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="leaderboard-modal" class="rpg-panel rpg-modal rpg-modal--wide is-hidden" role="dialog" aria-modal="true"></div>
+        <div id="confirm-modal" class="rpg-panel rpg-modal rpg-modal--compact is-hidden" role="dialog" aria-modal="true"></div>
+      </div>
+
+      <div id="fade-curtain" class="fade-curtain"></div>
+    </div>
+  </main>
+
+  <div id="portrait-overlay" class="portrait-overlay" role="dialog" aria-label="Orientasi Layar">
+    <div class="rpg-panel portrait-card">
+      <h2 class="modal-title">MODE LANDSCAPE DISARANKAN</h2>
+      <p>
+        Putar ponselmu ke posisi horizontal (landscape) agar panggung 16:9 dan tombol kontrol tampil penuh tanpa terpotong.
+      </p>
+      <div class="portrait-actions">
+        <button id="btn-try-landscape" type="button" class="pixel-btn pixel-btn--gold-edge">
+          Tap untuk Mode Landscape
+        </button>
+        <button id="btn-force-rotate" type="button" class="pixel-btn">
+          Putar Layar Otomatis di Sini
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
