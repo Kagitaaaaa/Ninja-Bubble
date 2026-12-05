@@ -24,9 +24,9 @@ export const GAME_CONFIG = {
   ABOUT_INFO: {
     gameDescription:
       'Ninja Bubble adalah game edukasi 64-bit pixel art untuk siswa SMK Kelas X guna mempelajari algoritma Bubble Sort secara interaktif. Pemain membantu Chibi Ninja menyusun pilar batu menggunakan tombol SWAP dan NEXT agar dapat melompat menuju gerbang Torii.',
-    pengembang: 'Nadhif Athaasyam Nurdewana',
-    githubUrl: 'https://github.com/Kagitaaaaa',
-    githubLabel: 'github.com/Kagitaaaaa',
+    pengembang: 'Nadhif Athaasyam Nurdewana - K3524062',
+    githubUrl: 'https://github.com/Kagitaaaaa/Ninja-Bubble',
+    githubLabel: 'https://github.com/Kagitaaaaa/Ninja-Bubble',
     mataKuliah: 'Desain Multimedia Interaktif',
     dosenPengampu: 'Dr. Dwi Maryono, S.Si., M.Kom.',
   },
